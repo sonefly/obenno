@@ -1,0 +1,17 @@
+name: patch-desc
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-desc.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          print('ok')
+          PY
