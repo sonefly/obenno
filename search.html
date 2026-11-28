@@ -13,6 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.obenno.com/search.html">
 <meta property="og:site_name" content="梵音殿 OBENNO">
+<meta property="og:image" content="https://www.obenno.com/assets/hall_gold.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="金碧辉煌的大殿与莲台坐佛 The gilded hall and the seated Buddha">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="全站检索 · 经句与名相｜梵音殿 OBENNO">
+<meta name="twitter:description" content="三十四篇经咒全文逐节可搜，结果直达原节，可复制引用。">
+<meta name="twitter:image" content="https://www.obenno.com/assets/hall_gold.jpg">
 
 <link rel="stylesheet" href="/assets/sutra.css?v=44"><link rel="stylesheet" href="/assets/nav.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"梵音殿 OBENNO","url":"https://www.obenno.com/","inLanguage":"zh-Hans","potentialAction":{"@type":"SearchAction","target":"https://www.obenno.com/search.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
@@ -129,7 +137,7 @@ function run(q){
     hits.sort(function(a,b){return b.sc-a.sc});
     document.getElementById('srchStat').textContent='命中 '+hits.length+' 节'+(hits.length>60?'（显示前 60）':'')+(tb.length?' · 文本 '+(tb.length>10?'10+':tb.length):'');
     if(!hits.length){
-      out.innerHTML=tbh+(tb.length?'<p class="empty">题名与大正藏号命中的文本列于上方，点入即达；正文索引为汉字原文，英文词不参与正文匹配。<a href="/en/guide.html#finding">How finding works</a></p>':'<p class="empty">此词在三十四篇经咒中未见。可换更短的词，或查 <a href="/glossary.html">名相</a>。<br><span class="en-empty">No match in the Chinese text. Try a shorter Chinese word, or a title from the <a href="/en/canon.html">English canon index</a>.</span></p>');return}
+      out.innerHTML=tbh+(tb.length?'<p class="empty">题名与大正藏号命中的文本列于上方，点入即达；正文索引为汉字原文，英文词不参与正文匹配。<br><a href="/en/guide.html#finding">How finding works →</a></p>':'<p class="empty">此词在三十四篇经咒中未见。可换更短的词，或查 <a href="/glossary.html">名相</a>。<br><span class="en-empty">No match in the Chinese text. Try a shorter Chinese word, or a title from the <a href="/en/canon.html">English canon index</a>.</span></p>');return}
     var h=tbh;
     for(var k=0;k<hits.length&&k<60;k++){
       var hh=hits[k].it;
