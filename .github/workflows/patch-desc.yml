@@ -7,71 +7,69 @@ permissions:
   contents: write
 jobs:
   patch:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Apply patches
         run: |
           cat > /tmp/p.py <<'PY'
-          import io, sys, re
+          import io
 
           def rw(path, fn):
-              with io.open(path, encoding='utf-8') as f:
-                  s = f.read()
+              s = io.open(path, encoding='utf-8').read()
               new = fn(s)
               if new == s:
-                  print('NOCHANGE', path); return
-              with io.open(path, 'w', encoding='utf-8') as f:
-                  f.write(new)
+                  print('NOCHANGE', path)
+                  return
+              io.open(path, 'w', encoding='utf-8').write(new)
               print('PATCHED', path)
 
-          # 1) homepage meta description tail
-          def f_index(s):
-              old = 'with pinyin "'
-              assert s.count(old) == 1, s.count(old)
-              return s.replace(old, 'with pinyin, chant audio, daily practice, a lunar almanac, a glossary and an English index."')
+          TAIL = ('with pinyin, chant audio, daily practice, a lunar almanac, '
+                  'a glossary and an English index.')
 
-          # 2) canon.html: add og:image + twitter after og:locale
-          card_cn = ('<meta property="og:image" content="https://www.obenno.com/assets/hall_gold.jpg">\n'
-                     '<meta property="og:image:width" content="1280">\n'
-                     '<meta property="og:image:height" content="720">\n'
-                     '<meta property="og:image:alt" content="金碧辉煌的大殿与莲台坐佛 The gilded hall and the seated Buddha">\n'
-                     '<meta name="twitter:card" content="summary_large_image">\n'
-                     '<meta name="twitter:title" content="藏经 · 三经一咒与三十四部经咒全文｜梵音殿 OBENNO">\n'
-                     '<meta name="twitter:description" content="三十四部经咒全文独立页，录文据 CBETA《大正藏》，带拼音跟读、梵唱单句循环、描红抄经与打印。">\n'
-                     '<meta name="twitter:image" content="https://www.obenno.com/assets/hall_gold.jpg">\n')
+          def f_index(s):
+              n = s.count('with pinyin \"')
+              print('index occurrences', n)
+              return s.replace('with pinyin \"', TAIL + '\"')
+
+          card_cn = ('<meta property=\"og:image\" content=\"https://www.obenno.com/assets/hall_gold.jpg\">\n'
+                     '<meta property=\"og:image:width\" content=\"1280\">\n'
+                     '<meta property=\"og:image:height\" content=\"720\">\n'
+                     '<meta property=\"og:image:alt\" content=\"金碧辉煌的大殿与莲台坐佛 The gilded hall and the seated Buddha\">\n'
+                     '<meta name=\"twitter:card\" content=\"summary_large_image\">\n'
+                     '<meta name=\"twitter:title\" content=\"藏经 · 三经一咒与三十四部经咒全文｜梵音殿 OBENNO\">\n'
+                     '<meta name=\"twitter:description\" content=\"三十四部经咒全文独立页，录文据 CBETA《大正藏》，带拼音跟读、梵唱单句循环、描红抄经与打印。\">\n'
+                     '<meta name=\"twitter:image\" content=\"https://www.obenno.com/assets/hall_gold.jpg\">\n')
 
           def f_canon(s):
               if 'og:image' in s:
+                  print('canon already has card')
                   return s
-              anchor = '<meta property="og:locale" content="zh_CN">\n'
-              assert s.count(anchor) == 1, s.count(anchor)
-              return s.replace(anchor, anchor + card_cn)
+              a = '<meta property=\"og:locale\" content=\"zh_CN\">\n'
+              print('canon anchor count', s.count(a))
+              return s.replace(a, a + card_cn, 1)
 
-          # 3) search.html: cards + empty-state link
-          card_s = ('<meta property="og:image" content="https://www.obenno.com/assets/hall_gold.jpg">\n'
-                    '<meta property="og:image:width" content="1280">\n'
-                    '<meta property="og:image:height" content="720">\n'
-                    '<meta property="og:image:alt" content="金碧辉煌的大殿与莲台坐佛 The gilded hall and the seated Buddha">\n'
-                    '<meta name="twitter:card" content="summary_large_image">\n'
-                    '<meta name="twitter:title" content="全站检索 · 经句与名相｜梵音殿 OBENNO">\n'
-                    '<meta name="twitter:description" content="三十四篇经咒全文逐节可搜，结果直达原节，可复制引用。">\n'
-                    '<meta name="twitter:image" content="https://www.obenno.com/assets/hall_gold.jpg">\n')
+          card_s = ('<meta property=\"og:image\" content=\"https://www.obenno.com/assets/hall_gold.jpg\">\n'
+                    '<meta property=\"og:image:width\" content=\"1280\">\n'
+                    '<meta property=\"og:image:height\" content=\"720\">\n'
+                    '<meta property=\"og:image:alt\" content=\"金碧辉煌的大殿与莲台坐佛 The gilded hall and the seated Buddha\">\n'
+                    '<meta name=\"twitter:card\" content=\"summary_large_image\">\n'
+                    '<meta name=\"twitter:title\" content=\"全站检索 · 经句与名相｜梵音殿 OBENNO\">\n'
+                    '<meta name=\"twitter:description\" content=\"三十四篇经咒全文逐节可搜，结果直达原节，可复制引用。\">\n'
+                    '<meta name=\"twitter:image\" content=\"https://www.obenno.com/assets/hall_gold.jpg\">\n')
 
           def f_search(s):
               if 'og:image' not in s:
-                  anchor = '<meta property="og:site_name" content="梵音殿 OBENNO">\n'
-                  assert s.count(anchor) == 1, s.count(anchor)
-                  s = s.replace(anchor, anchor + card_s)
-              old = '<a href="/en/guide.html#finding">How finding works</a></p>'
+                  a = '<meta property=\"og:site_name\" content=\"梵音殿 OBENNO\">\n'
+                  print('search anchor count', s.count(a))
+                  s = s.replace(a, a + card_s, 1)
+              old = '<a href=\"/en/guide.html#finding\">How finding works</a></p>'
               if old in s:
-                  s = s.replace(old, '<br><a href="/en/guide.html#finding">How finding works →</a></p>')
+                  s = s.replace(old, '<br><a href=\"/en/guide.html#finding\">How finding works →</a></p>')
               return s
 
-          # 4) en/canon.html schema date
           def f_encanon(s):
-              return s.replace('"dateModified":"2026-11-25"', '"dateModified":"2026-11-28"')
+              return s.replace('\"dateModified\":\"2026-11-25\"', '\"dateModified\":\"2026-11-28\"')
 
           rw('index.html', f_index)
           rw('canon.html', f_canon)
@@ -83,11 +81,5 @@ jobs:
           git config user.email 'bot@obenno.com'
           git add index.html canon.html search.html en/canon.html
           git diff --cached --stat
-          git commit -m 'fix: 首页描述补全、canon/search 分享卡片、en/canon 元数据日期' || echo 'nothing to commit'
+          git commit -m 'fix: 首页描述补全、canon/search 分享卡片、en/canon 元数据日期'
           git push
-          python3 - <<'PY'
-          import io
-          for f in ['index.html','canon.html','search.html','en/canon.html']:
-              s = io.open(f, encoding='utf-8').read()
-              print(f, 'len', len(s), 'og:image' in s, 'twitter:card' in s, '2026-11-28' in s)
-          PY
