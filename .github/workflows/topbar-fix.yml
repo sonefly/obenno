@@ -1,0 +1,19 @@
+name: topbar-fix
+on:
+  push:
+    paths:
+      - .github/workflows/topbar-fix.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/patch_topbar.py
+      - run: |
+          git config user.name obenno-bot
+          git config user.email bot@obenno.com
+          git add -A
+          git diff --cached --quiet || git commit -m "fix: 首屏右上角语言与声音控件不再叠压，并提到入殿层之上"
+          git push
