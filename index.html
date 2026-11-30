@@ -116,6 +116,23 @@
 </script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zh32wbcuxz");</script><link rel="alternate" type="application/rss+xml" title="梵音殿 OBENNO · 更新" href="/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>
+/* 首屏右上角三枚控件排成一行，避免「ENGLISH · EN」与「中/EN」及声音按钮互相叠压 */
+@media (min-width:561px){
+  .sound{top:19px;right:16px}
+  .lang-switch{top:24px;right:70px}
+  .hall-lang{top:27px;right:151px}
+}
+@media (max-width:560px){
+  .sound{top:17px;right:12px}
+  .lang-switch{top:22px;right:64px}
+  .hall-lang{top:27px;right:143px}
+}
+/* 入殿门层 z-index 14 会盖住下方按钮：声音、语言、关于提到门层之上 */
+.sound{z-index:16}
+.lang-switch{z-index:17}
+.corner-seal{z-index:15}
+</style>
 </head>
 <body>
 <noscript><div class="noscript-note"><p>本站的经文阅读、功课与供灯需要浏览器脚本。请开启 JavaScript，或换用现代浏览器后再入殿。</p><p>This hall needs JavaScript for the scripture reader, practice log and offering lamps. Please enable it, or open the site in a modern browser.</p></div></noscript>
