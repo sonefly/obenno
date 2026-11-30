@@ -1,0 +1,19 @@
+name: unify
+on:
+  push:
+    paths:
+      - .github/workflows/unify.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/patch_uni.py
+      - run: |
+          git config user.name obenno-bot
+          git config user.email bot@obenno.com
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: 全站分享卡片、页脚与日期口径统一"
+          git push
