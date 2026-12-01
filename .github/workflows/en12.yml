@@ -1,0 +1,41 @@
+name: en12
+on:
+  push:
+    paths:
+      - '.github/workflows/en12.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch and unzip
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/ZjpJmf7K51" -o /tmp/p.zip
+          ls -l /tmp/p.zip
+          unzip -o -q /tmp/p.zip -d .
+          ls -l en/basics.html en/search.html sitemap.xml llms.txt
+      - name: patch zh hreflang
+        run: |
+          python3 - <<'PY'
+          import re,pathlib
+          slugs=['rites','path','temple','offerings','basics','history','masters','pilgrimage','precepts','gallery','search','copying']
+          for x in slugs:
+              p=pathlib.Path(x+'.html'); t=p.read_text(encoding='utf-8')
+              tag='<link rel="alternate" hreflang="en" href="https://www.obenno.com/en/%s.html">'%x
+              if tag in t:
+                  print('skip',x); continue
+              m=re.search(r'<link rel="canonical" href="https://www\.obenno\.com/%s\.html">'%x,t)
+              assert m,x
+              t=t[:m.end()]+'\n'+tag+t[m.end():]
+              p.write_text(t,encoding='utf-8'); print('added',x)
+          PY
+      - name: commit
+        run: |
+          git config user.name obenno-bot
+          git config user.email bot@obenno.com
+          if git diff --quiet; then echo NOCHANGE; exit 0; fi
+          git add -A
+          git commit -m "content(en): 英文十二栏目页上线；首页十八入口、sitemap 151、llms 与中文页 hreflang 同步"
+          git push
