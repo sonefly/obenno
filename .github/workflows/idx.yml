@@ -1,0 +1,26 @@
+name: idx
+on:
+  push:
+    paths:
+      - '.github/workflows/idx.yml'
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/oWn93qeesj" -o /tmp/i.zip
+          unzip -o -q /tmp/i.zip -d .
+          ls -l en/index.html
+          grep -c 'Sections <em>分区</em>' en/index.html
+      - name: commit
+        run: |
+          git config user.name obenno-bot
+          git config user.email bot@obenno.com
+          if git diff --quiet; then echo NOCHANGE; exit 0; fi
+          git add en/index.html
+          git commit -m "content(en): 首页十二栏目下沉为分区条，顶部保留六个入口"
+          git push
