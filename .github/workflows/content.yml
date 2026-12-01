@@ -1,0 +1,22 @@
+name: content-patch
+on:
+  push:
+    paths:
+      - '.github/workflows/content.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: python3 .github/patch_content.py
+      - name: commit and push
+        run: |
+          git config user.name obenno-bot
+          git config user.email bot@obenno.com
+          if git diff --quiet; then echo "NOCHANGE"; exit 0; fi
+          git add -A
+          git commit -m "content: 英文三页接入导航与 sitemap；分享面板标题英文在前（app.js v42）"
+          git push
