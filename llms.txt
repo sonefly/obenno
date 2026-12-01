@@ -1,10 +1,10 @@
 # 梵音殿 OBENNO
 
-> 汉传佛教修学站点（静态页，GitHub Pages + Cloudflare）：金身莲台大殿、大悲咒梵唱、藏经诵读（带拼音与跟读）、每日功课、功德回向、供灯供水、农历斋期与圣诞、名相小词典与学佛次第。中文为主，另设英文入口 https://www.obenno.com/en/、英文经藏目录 https://www.obenno.com/en/canon.html 与英文使用指南 https://www.obenno.com/en/guide.html。
+> 汉传佛教修学站点（静态页，GitHub Pages + Cloudflare）：金身莲台大殿、大悲咒梵唱、藏经诵读（带拼音与跟读）、每日功课、功德回向、供灯供水、农历斋期与圣诞、名相小词典与学佛次第。中文为主，另设英文入口 https://www.obenno.com/en/、英文经藏目录 https://www.obenno.com/en/canon.html 与英文使用指南 https://www.obenno.com/en/guide.html，并另有仪轨、次第、寺院、供养、纲要、史略、译经师、祖庭、戒律、图录、检索、抄经十二页英文对应。
 
 - Canonical: https://www.obenno.com/
-- 语言 / Languages: zh-Hans 为主站语言；英文另设六页（/en/、/en/canon.html、/en/guide.html、/en/practice.html、/en/glossary.html、/en/almanac.html），与中文对应页以 hreflang 互指；全站内页页头均设 EN / 中 语言入口
-- 站点性质: 首页为全屏交互大殿，另有 10 个分卷页、1 个图录页与 34 个全文经页与 1 个检索页，共 139 个独立 URL（法华 1 页、华严 81 页）（静态 HTML，分别共用 assets/pages.css 与 assets/sutra.css）；无登录；仅用 Microsoft Clarity 做匿名访问统计（会写入统计 Cookie），不做画像、不做广告投放
+- 语言 / Languages: zh-Hans 为主站语言；英文另设十八页（/en/、/en/canon.html、/en/guide.html、/en/practice.html、/en/glossary.html、/en/almanac.html、/en/rites.html、/en/path.html、/en/temple.html、/en/offerings.html、/en/basics.html、/en/history.html、/en/masters.html、/en/pilgrimage.html、/en/precepts.html、/en/gallery.html、/en/search.html、/en/copying.html），与中文对应页以 hreflang 互指；全站内页页头均设 EN / 中 语言入口
+- 站点性质: 首页为全屏交互大殿，另有 10 个分卷页、1 个图录页与 34 个全文经页与 1 个检索页，共 151 个独立 URL（法华 1 页、华严 81 页）（静态 HTML，分别共用 assets/pages.css 与 assets/sutra.css）；无登录；仅用 Microsoft Clarity 做匿名访问统计（会写入统计 Cookie），不做画像、不做广告投放
 - 站点地图: https://www.obenno.com/sitemap.xml
 - 检索: /search.html 支持中文原文全文检索，并接受英文题名（Diamond、Heart）与大正藏号（T08n0235）直接定位到文本；索引见 assets/search-index.json 与 assets/titles-en.json
 
@@ -66,6 +66,22 @@
 
 - [About this site / English](https://www.obenno.com/en/): 面向非中文访客的英文说明页——站点性质、底本与文本处理、编辑规则、授权、隐私摘要、更正渠道与阅读起点（不提供经文英译，只作导读）
 - [The Canon / English index](https://www.obenno.com/en/canon.html): 30 部经律论与《法华》的英文目录——英文经名、所属藏、卷数节数、大正藏编号与一句话提要，链接指向中文全文
+- [How to read a text page / Guide](https://www.obenno.com/en/guide.html): 工具栏六键、节号与引用、打印与描红的中英对照说明
+- [Daily Practice / English](https://www.obenno.com/en/practice.html): 功课五项、一百零八声计数、连续天数与回向的英文说明（交互面板在中文侧）
+- [Glossary / English](https://www.obenno.com/en/glossary.html): 六十余条名相的汉字—梵文（IAST）—英文对照与一句话释义
+- [Hours and the Calendar / English](https://www.obenno.com/en/almanac.html): 十二时辰（含生肖与钟点）、昼夜六时、六斋日与佛历口径，明言不作择吉
+- [Rites and Manners / English](https://www.obenno.com/en/rites.html): 上香、供养、合十问讯三节做法，早课与晚课各十分钟次第，入殿六问
+- [The Path / English](https://www.obenno.com/en/path.html): 信戒定慧愿五阶十五项的英文说明与自查口径
+- [The Temple / English](https://www.obenno.com/en/temple.html): 中轴殿宇、莲台与手印、法器与十供养、方丈与法师称谓
+- [Offerings / English](https://www.obenno.com/en/offerings.html): 供灯、供花、供水三事与灯墙的本机存储说明
+- [The Ground / English](https://www.obenno.com/en/basics.html): 三宝、四圣谛、八正道、十二因缘、五蕴、三法印、六度、三十七道品等十二门纲要
+- [History / English](https://www.obenno.com/en/history.html): 从佛陀与结集到隋唐八宗、宋元明清、近现代与 CBETA 的十个节点
+- [The Translators / English](https://www.obenno.com/en/masters.html): 鸠摩罗什、真谛、玄奘、义净、法显、不空六人小传与译场分工
+- [Pilgrimage / English](https://www.obenno.com/en/pilgrimage.html): 汉传二十处祖庭，按宗派分组，异说并列不裁断
+- [Precepts / English](https://www.obenno.com/en/precepts.html): 五戒与八关斋戒逐条、开缘与三条常见误解
+- [The Gallery / English](https://www.obenno.com/en/gallery.html): 六帧图像的英文说明（明言 AI 示意图）与四张经句卡
+- [Search / English](https://www.obenno.com/en/search.html): 全站检索的用法说明（检索界面在中文侧）
+- [Copying Scripture / English](https://www.obenno.com/en/copying.html): 三份描红纸与抄经规矩，说明字形为何仍为汉字
 
 ## 站点信息页（About / Privacy / License）
 
