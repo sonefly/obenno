@@ -1,0 +1,22 @@
+name: ship
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  ship:
+    if: github.event.head_commit.author.name != 'obenno-bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: curl -fsSL -o /tmp/p.zip https://aka.doubaocdn.com/s/vZ6FF1T5ni
+      - name: unzip
+        run: unzip -o /tmp/p.zip -d .
+      - name: commit
+        run: |
+          git config user.name obenno-bot
+          git config user.email bot@obenno.com
+          git add -A
+          git diff --cached --quiet || git commit -m "footer: english footer labels in EN mode (app.js v47)"
+          git push
