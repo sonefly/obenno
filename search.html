@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全站检索 · 经句与名相｜梵音殿 OBENNO</title>
-<meta name="description" content="在梵音殿全站检索经文原句：三十四篇经咒全文逐节可搜，结果直达原节，可复制引用。">
+<meta name="description" content="在梵音殿全站检索经文原句：三十四篇经咒全文逐节可搜，命中即直达原节，每节可复制为带出处的引用；亦可查名相、经题与大正藏号。">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b0705">
 <link rel="canonical" href="https://www.obenno.com/search.html">
@@ -136,7 +136,10 @@ function run(q){
       for(var j=0;j<qs.length;j++){ if(it.n.indexOf(qs[j])<0){ok=false;break} sc+=it.n.split(qs[j]).length-1; }
       if(ok) hits.push({it:it,sc:sc});
     }
-    hits.sort(function(a,b){return b.sc-a.sc});
+    hits.sort(function(a,b){return b.sc!==a.sc?b.sc-a.sc:a.it.t.length-b.it.t.length});
+    var seenT={},first=[],later=[];
+    for(var d=0;d<hits.length;d++){var du=hits[d].it.u;seenT[du]=(seenT[du]||0)+1;if(seenT[du]<=2)first.push(hits[d]);else later.push(hits[d]);}
+    hits=first.concat(later);
     document.getElementById('srchStat').textContent='命中 '+hits.length+' 节'+(hits.length>60?'（显示前 60）':'')+(tb.length?' · 文本 '+(tb.length>10?'10+':tb.length):'');
     if(!hits.length){
       out.innerHTML=tbh+(tb.length?'<p class="empty">题名与大正藏号命中的文本列于上方，点入即达；正文索引为汉字原文，英文词不参与正文匹配。<br><a href="/en/guide.html#finding">How finding works →</a></p>':'<p class="empty">此词在三十四篇经咒中未见。可换更短的词，或查 <a href="/glossary.html">名相</a>。<br><span class="en-empty">No match in the Chinese text. Try a shorter Chinese word, or a title from the <a href="/en/canon.html">English canon index</a>.</span></p>');return}
@@ -144,7 +147,7 @@ function run(q){
     for(var k=0;k<hits.length&&k<60;k++){
       var hh=hits[k].it;
       h+='<div class="hit"><div class="hit-h"><span>'+((META[hh.u]||hh.u).replace(/[&<>]/g,''))+' · 第 '+hh.s+' 节</span><span>'+(hh.u.indexOf('hy-')>0?'卷页':'经页')+'</span></div>'+
-         '<a class="hit-t" href="'+hh.u+'#s'+hh.s+'">'+hl(hh.t,qs)+'</a>'+
+         '<a class="hit-t" href="'+hh.u+'#s'+hh.s+'">'+hl(hh.t,qs)+(hh.t.length>=80?'…':'')+'</a>'+
          '<button type="button" class="hit-c" data-u="'+hh.u+'" data-s="'+hh.s+'" data-n="'+q+'">复制此节引用</button></div>';
     }
     out.innerHTML=h;

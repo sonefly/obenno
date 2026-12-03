@@ -6,7 +6,7 @@
 - 语言 / Languages: zh-Hans 为主站语言；英文另设十八页（/en/、/en/canon.html、/en/guide.html、/en/practice.html、/en/glossary.html、/en/almanac.html、/en/rites.html、/en/path.html、/en/temple.html、/en/offerings.html、/en/basics.html、/en/history.html、/en/masters.html、/en/pilgrimage.html、/en/precepts.html、/en/gallery.html、/en/search.html、/en/copying.html），与中文对应页以 hreflang 互指；全站内页页头均设 EN / 中 语言入口
 - 站点性质: 首页为全屏交互大殿，另有 10 个分卷页、1 个图录页与 34 个全文经页与 1 个检索页，共 151 个独立 URL（法华 1 页、华严 81 页）（静态 HTML，分别共用 assets/pages.css 与 assets/sutra.css）；无登录；仅用 Microsoft Clarity 做匿名访问统计（会写入统计 Cookie），不做画像、不做广告投放
 - 站点地图: https://www.obenno.com/sitemap.xml
-- 检索: /search.html 支持中文原文全文检索，并接受英文题名（Diamond、Heart）与大正藏号（T08n0235）直接定位到文本；索引见 assets/search-index.json 与 assets/titles-en.json
+- 检索: /search.html（中文界面）与 /en/search.html（英文界面）共用一套索引，支持中文原文全文检索，并接受英文题名（Diamond、Heart）与大正藏号（T08n0235）直接定位到文本；索引见 assets/search-index.json 与 assets/titles-en.json
 
 ## 分卷页与栏目页（独立 URL，内容为纯文本，便于索引与引用）
 
@@ -80,7 +80,7 @@
 - [Pilgrimage / English](https://www.obenno.com/en/pilgrimage.html): 汉传二十处祖庭，按宗派分组，异说并列不裁断
 - [Precepts / English](https://www.obenno.com/en/precepts.html): 五戒与八关斋戒逐条、开缘与三条常见误解
 - [The Gallery / English](https://www.obenno.com/en/gallery.html): 六帧图像的英文说明（明言 AI 示意图）与四张经句卡
-- [Search / English](https://www.obenno.com/en/search.html): 全站检索的用法说明（检索界面在中文侧）
+- [Search / English](https://www.obenno.com/en/search.html): 英文界面的全站检索，可用英文题名（Heart、Diamond）、大正藏号（T08n0251）直取文本，正文匹配需输入汉字；与 /search.html 共用同一索引
 - [Copying Scripture / English](https://www.obenno.com/en/copying.html): 三份描红纸与抄经规矩，说明字形为何仍为汉字
 
 ## 站点信息页（About / Privacy / License）

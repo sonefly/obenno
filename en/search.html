@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search · Finding a passage across thirty-four texts · 梵音殿 OBENNO</title>
-<meta name="description" content="How the site-wide search works: a phrase, a sūtra title or a Chinese character, searched across the thirty-four full texts and the reference pages, with results linking straight to the section that matched.">
+<meta name="description" content="What to type, and what comes back: a Chinese phrase, a sūtra title or a single character, across thirty-four full texts, each result opening at its section.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://www.obenno.com/en/search">
-<link rel="alternate" hreflang="en" href="https://www.obenno.com/en/search">
+<link rel="canonical" href="https://www.obenno.com/en/search.html">
+<link rel="alternate" hreflang="en" href="https://www.obenno.com/en/search.html">
 <link rel="alternate" hreflang="x-default" href="https://www.obenno.com/search">
 <link rel="alternate" hreflang="zh-Hans" href="https://www.obenno.com/search">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Search · One field, thirty-four texts">
 <meta property="og:description" content="A phrase in Chinese, a sūtra title, or a single character — searched across the full canon on this site, with each result linked to its section.">
-<meta property="og:url" content="https://www.obenno.com/en/search">
+<meta property="og:url" content="https://www.obenno.com/en/search.html">
 <meta property="og:image" content="https://www.obenno.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 
 <link rel="stylesheet" href="/assets/pages.css?v=6"><link rel="stylesheet" href="/assets/nav.css?v=7">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.obenno.com/en/search#webpage","url":"https://www.obenno.com/en/search","name":"Search · One field, thirty-four texts","description":"A phrase in Chinese, a sūtra title, or a single character — searched across the full canon on this site, with each result linked to its section.","inLanguage":"en","isPartOf":{"@id":"https://www.obenno.com/#website"},"publisher":{"@type":"Organization","name":"梵音殿 OBENNO","url":"https://www.obenno.com/"},"isAccessibleForFree":true,"dateModified":"2026-12-01"},{"@type":"BreadcrumbList","@id":"https://www.obenno.com/en/search#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"English","item":"https://www.obenno.com/en/"},{"@type":"ListItem","position":2,"name":"Search","item":"https://www.obenno.com/en/search"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.obenno.com/en/search.html#webpage","url":"https://www.obenno.com/en/search.html","name":"Search · One field, thirty-four texts","description":"A phrase in Chinese, a sūtra title, or a single character — searched across the full canon on this site, with each result linked to its section.","inLanguage":"en","isPartOf":{"@id":"https://www.obenno.com/#website"},"publisher":{"@type":"Organization","name":"梵音殿 OBENNO","url":"https://www.obenno.com/"},"isAccessibleForFree":true,"dateModified":"2026-12-01"},{"@type":"BreadcrumbList","@id":"https://www.obenno.com/en/search.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"English","item":"https://www.obenno.com/en/"},{"@type":"ListItem","position":2,"name":"Search","item":"https://www.obenno.com/en/search.html"}]}]}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 </head>
@@ -44,32 +44,39 @@
 </div>
 <main>
 <h1>Search <em>检索</em></h1>
-<p class="lead">One field, thirty-four texts: how to find a passage, and what to type.</p>
+<p class="lead">One field, thirty-four texts. Type an English title, a Taishō number, or Chinese characters from a passage.</p>
 
 <div class="doc">
-<p>The site's search covers the thirty-four full texts and the reference pages. It works on the Chinese characters of the text, so the useful queries are Chinese — a phrase from a sūtra, the title of a sūtra, or a single term such as 空 or 慈悲.</p>
+<form class="sx" id="sf" role="search" onsubmit="return false">
+<label class="sx-l" for="q">Search</label>
+<input class="sx-i" id="q" type="search" name="q" autocomplete="off" placeholder="heart · T08n0251 · 空 · 应无所住" aria-describedby="sxHint">
+<span class="sx-s" id="sxStat">Index not loaded</span>
+</form>
+<p class="sx-hint" id="sxHint">English words match titles and Taishō numbers; Chinese characters search the text itself, section by section. Everything runs in your browser — no query leaves the device.</p>
+<div class="sx-out" id="out" aria-live="polite"></div>
+</div>
 
+<div class="doc">
 <h2>What to type</h2>
 <table class="kv">
+<tr><th>An English title</th><td><i>Heart</i>, <i>Diamond</i>, <i>Lotus</i>, <i>Great Compassion</i>. Matches the English names in the <a href="/en/canon.html">canon index</a>; partial words work.</td></tr>
+<tr><th>A Taishō number</th><td>T08n0251, T12n0366. Faster than a title when you have the volume at hand.</td></tr>
 <tr><th>A phrase</th><td>Four to eight characters from the passage. Quotation marks are unnecessary; the search treats the input as a string.</td></tr>
-<tr><th>A title</th><td>心经, 金刚经, 法华经, 大悲咒 — the common short titles, not the full canonical title.</td></tr>
-<tr><th>A term</th><td>空, 无我, 五蕴, 涅槃, 回向. Results include the glossary entry and every text that uses the term.</td></tr>
-<tr><th>Pinyin</th><td>Title romanizations are indexed as well: xinjing, fahuajing, dabei. Useful when the Chinese cannot be typed.</td></tr>
+<tr><th>A term</th><td>空, 无我, 五蕴, 涅槃, 回向 — a single character or a compound, wherever it occurs.</td></tr>
 </table>
 
 <h2>What the results give</h2>
-<p>Each hit names the text, the section, and a two-line excerpt with the matched string marked. Selecting a result opens the reader at that section rather than at the top of the page, and the reader remembers where you stopped. Every text page also carries a "cite this passage" control that produces the reference in a fixed form.</p>
+<p>Titles matching the query are listed first, each opening the full text. Below them come the sections: the text's English name, the section number, and two lines of the passage with the matched string marked. Selecting a result opens the reader at that section rather than at the top of the page, and the reader remembers where you stopped. Every result also carries a "copy citation" control that produces the reference in a fixed form.</p>
 
 <h2>If nothing is found</h2>
-<p>Shorten the query before widening the scope. A six-character phrase may fail where three characters succeed, because the text is punctuated and the phrase may span a break. If a term is unknown, the <a href="/en/glossary.html">glossary</a> is a faster entry than search: eighty-two terms, grouped, with the Sanskrit where one exists.</p>
+<p>Shorten the query before widening the scope. A six-character phrase may fail where three characters succeed, because the text is punctuated and the phrase may span a break. An English word will not match the Chinese body of a text — for meaning rather than wording, the <a href="/en/glossary.html">glossary</a> is the faster entry: eighty-two terms, grouped, with the Sanskrit where one exists.</p>
 
-<p class="note">Search runs entirely in the browser against an index delivered with the page; no query is sent to a server and nothing is logged. The search interface itself is in Chinese — the field is the single box at the top, and Enter submits.</p>
+<p class="note">The index is delivered with the page and searched in the browser; nothing is logged. The same corpus is searchable from a Chinese-language shell at <a href="/search.html">全站检索</a>.</p>
 
-<a class="cta" href="/search.html">Open search · 全站检索 →</a>
-
-<p class="updated">Last updated: <time datetime="2026-12-01">1 December 2026</time></p>
+<p class="updated">Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
 </div>
 </main>
+
 <footer class="site-foot">
 <nav class="foot-nav" aria-label="Site information">
 <a href="/en/">About<span>This site</span></a>
@@ -83,5 +90,125 @@
 <p class="foot-meta">Base text CBETA Taishō Tripiṭaka · punctuation per CBETA, apparatus omitted</p>
 <p class="foot-copy">© 2026 梵音殿 OBENNO</p>
 </footer>
+<style>
+.sx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 10px}
+.sx-l{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.sx-i{flex:1 1 260px;min-width:0;background:rgba(216,178,120,.05);border:1px solid var(--hair);border-radius:2px;color:#eadcc4;font:inherit;font-size:16px;padding:11px 15px;outline:none}
+.sx-i:focus{border-color:rgba(216,178,120,.55);background:rgba(216,178,120,.09)}
+.sx-i::placeholder{color:rgba(207,198,184,.42)}
+.sx-s{font-size:11px;letter-spacing:.04em;color:var(--smoke);opacity:.6}
+.sx-hint{font-size:12px;color:var(--smoke);opacity:.62;line-height:1.9;margin:0 0 20px}
+.sx-out{min-height:90px}
+.cap{margin:20px 0 8px;font-size:10.5px;letter-spacing:.2em;color:var(--gold-deep);text-transform:uppercase}
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tl a{display:block;min-width:210px;flex:1 1 250px;border:1px solid var(--hair);border-radius:2px;padding:10px 13px;background:rgba(216,178,120,.03);text-decoration:none}
+.tl a:hover{background:rgba(216,178,120,.08);border-color:var(--gold)}
+.tl b{display:block;font-weight:400;font-size:14px;color:#e9d7ae}
+.tl span{display:block;margin-top:4px;font-size:11.5px;color:var(--smoke);opacity:.72}
+.hit{border-top:1px solid var(--hair);padding:15px 0 13px}
+.hit-h{font-size:11.5px;letter-spacing:.05em;color:var(--smoke);opacity:.62;display:flex;justify-content:space-between;gap:12px}
+.hit-t{font-size:15.5px;line-height:2;color:#e4d7c1;margin:7px 0 0;text-decoration:none;display:block}
+.hit-t:hover{color:#f4e3c2}
+.hit mark{background:rgba(216,178,120,.26);color:#ffe9c0;border-radius:2px}
+.hit-c{appearance:none;background:none;border:0;border-bottom:1px dashed var(--hair);color:var(--gold);font:inherit;font-size:11px;padding:0;margin-top:9px;cursor:pointer;opacity:.78;letter-spacing:.03em}
+.hit-c:hover{opacity:1}
+.none{font-size:13px;color:var(--smoke);opacity:.66;padding:16px 0;line-height:1.9}
+@media(max-width:520px){.sx-i{font-size:15px;padding:10px 13px}.sx{flex-wrap:nowrap}.sx-s{flex:0 0 auto;text-align:right;max-width:44%}}
+</style>
+<script>
+var IDX=null,TITLES=null,META={},P=null,TIMER=null;
+function norm(t){return (t||'').replace(/[\s\u3000]/g,'').toLowerCase()}
+function esc(t){return (t||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function load(){
+  if(IDX) return Promise.resolve();
+  if(P) return P;
+  var st=document.getElementById('sxStat'); st.textContent='loading index…';
+  P=Promise.all([
+    fetch('/assets/search-index.json').then(function(r){return r.json()}),
+    fetch('/assets/titles-en.json').then(function(r){return r.json()}).catch(function(){return {}})
+  ]).then(function(a){
+    var d=a[0]; META=d.meta||{}; TITLES=a[1]||{};
+    IDX=d.items.map(function(x){return {u:x[0],s:x[1],t:x[2],n:norm(x[2])}});
+    var k=Math.round(IDX.length/100)/10;
+    st.textContent=IDX.length.toLocaleString()+' sections · '+Object.keys(META).length+' texts';
+  }).catch(function(){P=null;st.textContent='index failed to load — try again later';throw 0});
+  return P;
+}
+function name(u){var ti=TITLES[u];return (ti&&ti.en)?ti.en:(META[u]||u)}
+function tai(u){var ti=TITLES[u];return ti&&ti.t?ti.t:''}
+function titleHits(q){
+  var out=[],seen={};
+  for(var u in TITLES){var ti=TITLES[u];
+    var hay=norm((ti.en||'')+(ti.t||'')+u.replace(/[^a-z0-9-]/g,''));
+    if(hay.indexOf(q)<0) continue;
+    var key=ti.en||u; if(seen[key]) continue; seen[key]=1; out.push(u);
+  }
+  return out;
+}
+function hl(t,qs){
+  var s=esc(t);
+  qs.forEach(function(q){ if(!q) return; s=s.split(q).join('<mark>'+q+'</mark>'); });
+  return s;
+}
+function run(q){
+  var out=document.getElementById('out'); q=norm(q);
+  if(!q){out.innerHTML='';document.getElementById('sxStat').textContent=IDX?IDX.length.toLocaleString()+' sections':'';return}
+  load().then(function(){
+    var qs=q.split(/[，,。;；、]/).join(' ').split(' ').filter(Boolean); if(!qs.length) qs=[q];
+    var tb=titleHits(q), tbh='';
+    if(tb.length){
+      tbh='<p class="cap">Texts · 文本</p><div class="tl">';
+      for(var x=0;x<tb.length&&x<12;x++){var u=tb[x];
+        tbh+='<a href="'+u+'"><b>'+esc(name(u))+'</b><span>《'+esc(META[u]||'')+'》'+(tai(u)?' · '+esc(tai(u)):'')+'</span></a>';
+      }
+      tbh+='</div>';
+    }
+    var hits=[];
+    for(var i=0;i<IDX.length;i++){
+      var it=IDX[i],ok=true,sc=0;
+      for(var j=0;j<qs.length;j++){ if(it.n.indexOf(qs[j])<0){ok=false;break} sc+=it.n.split(qs[j]).length-1 }
+      if(ok) hits.push({it:it,sc:sc});
+    }
+    hits.sort(function(a,b){return b.sc!==a.sc?b.sc-a.sc:a.it.t.length-b.it.t.length});
+    var seenT={},first=[],later=[];
+    for(var d=0;d<hits.length;d++){var du=hits[d].it.u;seenT[du]=(seenT[du]||0)+1;if(seenT[du]<=2)first.push(hits[d]);else later.push(hits[d]);}
+    hits=first.concat(later);
+    var st=document.getElementById('sxStat');
+    var parts=[];
+    if(hits.length) parts.push(hits.length+' sections'+(hits.length>60?' · first 60':''));
+    if(tb.length) parts.push(tb.length+' title'+(tb.length>1?'s':''));
+    if(!hits.length&&!tb.length) parts.push('nothing found');
+    if(!hits.length&&tb.length) parts.push('no section match');
+    st.textContent=parts.join(' · ');
+    if(!hits.length){
+      out.innerHTML=tbh+(tb.length?'<p class="none">Titles above are matched by name; the body index holds the Chinese characters, so an English word will not match the text itself. Pick a title to read it.</p>':
+        '<p class="none">Nothing matched. Try a shorter Chinese phrase, a single character, an English title such as <i>Heart</i>, or a Taishō number. For meaning rather than wording, the <a href="/en/glossary.html">glossary</a> is the faster entry.</p>');
+      return;
+    }
+    var h=tbh;
+    for(var k=0;k<hits.length&&k<60;k++){
+      var hh=hits[k].it;
+      h+='<div class="hit"><div class="hit-h"><span>'+esc(name(hh.u))+' · § '+hh.s+'</span><span>'+(esc(META[hh.u]||'')).replace(/《|》/g,'')+'</span></div>'+
+         '<a class="hit-t" href="'+hh.u+'#s'+hh.s+'">'+hl(hh.t,qs)+(hh.t.length>=80?'…':'')+'</a>'+
+         '<button type="button" class="hit-c" data-u="'+hh.u+'" data-s="'+hh.s+'" data-n="'+esc(q)+'">Copy citation</button></div>';
+    }
+    out.innerHTML=h;
+  });
+}
+document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();run(document.getElementById('q').value)});
+document.getElementById('q').addEventListener('input',function(e){
+  clearTimeout(TIMER); var v=e.target.value; TIMER=setTimeout(function(){run(v)},260);
+});
+document.getElementById('out').addEventListener('click',function(e){
+  var b=e.target.closest('.hit-c'); if(!b) return;
+  var u=b.getAttribute('data-u'),s=b.getAttribute('data-s'),nm=b.getAttribute('data-n');
+  var idx=IDX&&IDX.filter(function(x){return x.u===u&&x.s===+s})[0];
+  var txt=name(u)+' § '+s+' — "'+(idx?idx.t.slice(0,40):'')+'…" · https://www.obenno.com'+u+'#s'+s;
+  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy citation'},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}
+});
+var init=new URLSearchParams(location.search).get('q');
+if(init){document.getElementById('q').value=init;run(init)}
+</script>
 </body>
 </html>
