@@ -1,0 +1,32 @@
+name: opt2
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.event.head_commit.author.name != 'obenno-bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch hreflang
+        run: |
+          python3 - <<'PY'
+          p='search.html'
+          s=open(p,encoding='utf-8').read()
+          en='<link rel="alternate" hreflang="en" href="https://www.obenno.com/en/search.html">'
+          assert en in s
+          if 'hreflang="zh-Hans" href="https://www.obenno.com/search.html"' not in s:
+              s=s.replace(en, en+'\n<link rel="alternate" hreflang="zh-Hans" href="https://www.obenno.com/search.html">\n<link rel="alternate" hreflang="x-default" href="https://www.obenno.com/search.html">',1)
+              open(p,'w',encoding='utf-8').write(s)
+              print('patched')
+          PY
+      - name: commit
+        run: |
+          git config user.name "obenno-bot"
+          git config user.email "bot@obenno.com"
+          git add -A
+          if git diff --quiet --cached; then echo "no change"; exit 0; fi
+          git commit -m 'seo: search.html hreflang self and x-default'
+          git push origin HEAD:main
