@@ -1,4 +1,6 @@
 name: ship
+permissions:
+  contents: write
 on: push
 jobs:
   ship:
