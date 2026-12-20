@@ -6,3 +6,8 @@
 .subscribe button{appearance:none;cursor:pointer;font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:#f2d8acd9;background:#d8b27814;border:1px solid rgba(216,178,120,.3);padding:8px 13px;min-height:36px}
 .subscribe button:hover,.subscribe button:focus-visible{color:#fff0d2;border-color:#ffdcaa99}
 .subscribe button:disabled{opacity:.5;cursor:default}
+
+/* 内页页脚紧凑入口 */
+footer.site-foot .subscribe{width:100%;justify-content:center;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(216,178,120,.28);border-radius:12px;background:#0d09069e}
+footer.site-foot .subscribe label{text-align:center}
+footer.site-foot .subscribe .sub-row{justify-content:center}
