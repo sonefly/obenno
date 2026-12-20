@@ -30,7 +30,7 @@
 <meta name="color-scheme" content="dark">
 
 
-<link rel="stylesheet" href="/assets/pages.css?v=6"><link rel="stylesheet" href="/assets/nav.css?v=8">
+<link rel="stylesheet" href="/assets/pages.css?v=6"><link rel="stylesheet" href="/assets/nav.css?v=8"><link rel="stylesheet" href="/assets/subscribe.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://www.obenno.com/en/#webpage","url":"https://www.obenno.com/en/","name":"About this site · 梵音殿 OBENNO","description":"Sources, editorial rules, licensing and privacy of a Chinese Buddhist text reading room.","inLanguage":"en","isPartOf":{"@id":"https://www.obenno.com/#website"},"publisher":{"@type":"Organization","name":"梵音殿 OBENNO","url":"https://www.obenno.com/"},"isAccessibleForFree":true,"dateModified":"2026-12-01"}]}
 </script>
@@ -125,6 +125,15 @@ mask-image:radial-gradient(circle at 50% 50%,#000 50%,rgba(0,0,0,.35) 72%,transp
 </div>
 </main>
 <footer class="site-foot">
+<div class="subscribe" data-lang="en">
+  <label>Daily verse by email</label>
+  <div class="sub-row">
+    <input class="sub-email" type="email" maxlength="80" autocomplete="email" placeholder="Email address" aria-label="Email address">
+    <button type="button" class="sub-btn">Subscribe</button>
+  </div>
+  <span class="sub-say">One verse a day — unsubscribe anytime.</span>
+</div>
+
 <nav class="foot-nav" aria-label="Site information">
 <a href="/en/">About<span>This site</span></a>
 <a href="/en/guide.html">Guide<span>How to read</span></a>
@@ -137,5 +146,6 @@ mask-image:radial-gradient(circle at 50% 50%,#000 50%,rgba(0,0,0,.35) 72%,transp
 <p class="foot-meta">Base text CBETA Taishō Tripiṭaka · punctuation per CBETA, apparatus omitted</p>
 <p class="foot-copy">© 2026 梵音殿 OBENNO</p>
 </footer>
+<script src="/assets/subscribe.js?v=3"></script>
 </body>
 </html>
