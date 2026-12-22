@@ -13,3 +13,16 @@ footer.site-foot .subscribe label{text-align:center}
 footer.site-foot .subscribe .sub-row{justify-content:center}
 
 @media(max-width:560px){.subscribe input[type=email],.lamp-form input,.ded-form input,.search-box input,.remind input[type=time]{font-size:16px}}/* input-safe-zoom */
+
+/* 订阅成功 · 佛语告慰弹窗 */
+.sub-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(4,3,2,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:subFade .25s ease}
+.sub-modal{width:100%;max-width:380px;text-align:center;padding:30px 24px 24px;border:1px solid rgba(216,178,120,.38);border-radius:16px;background:linear-gradient(180deg,#171009 0%,#0d0805 100%);box-shadow:0 0 0 1px rgba(255,220,170,.06),0 18px 50px rgba(0,0,0,.6),0 0 42px rgba(216,178,120,.16);animation:subFadeUp .3s ease}
+.sub-modal-title{margin:0 0 14px;font-family:var(--serif),"Noto Serif SC",Songti SC,serif;font-weight:600;font-size:24px;letter-spacing:.32em;text-indent:.32em;color:#f3d9a4}
+.sub-modal-body{margin:0;font-family:var(--serif),"Noto Serif SC",Songti SC,serif;font-size:13px;line-height:2;letter-spacing:.06em;color:#f0dcb4}
+.sub-modal-foot{margin:16px 0 0;font-size:10.5px;letter-spacing:.14em;color:#e6cea88c}
+.sub-modal-close{appearance:none;cursor:pointer;margin-top:20px;font-family:var(--serif);font-size:11px;letter-spacing:.18em;color:#f2d8acd9;background:#d8b27814;border:1px solid rgba(216,178,120,.34);border-radius:10px;padding:9px 18px;min-height:38px}
+.sub-modal-close:hover,.sub-modal-close:focus-visible{color:#fff0d2;border-color:#ffdcaa99;background:#d8b27822}
+@keyframes subFade{from{opacity:0}to{opacity:1}}
+@keyframes subFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.sub-modal{padding:26px 20px 20px;border-radius:14px}.sub-modal-title{font-size:21px}.sub-modal-body{font-size:12.5px}}
+

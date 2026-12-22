@@ -1,6 +1,7 @@
 /* 梵音殿 OBENNO · 每日一偈邮件订阅（支持首页与各内页多处入口）
    数据存入本站 Worker 数据库；仅用于每日一句偈语，可随时退订。
-   区块带 data-lang="en" 时提示文案用英文，默认中文/双语。 */
+   区块带 data-lang="en" 时提示文案用英文，默认中文/双语。
+   订阅成功后弹出佛语告慰框（模态）。 */
 (function () {
   "use strict";
   var boxes = Array.prototype.slice.call(document.querySelectorAll(".subscribe"));
@@ -14,7 +15,19 @@
       ok: "已记下，每日一句偈语 · Subscribed",
       fail: "订阅未成功，请稍后再试 · Try again later",
       net: "网络异常，可写信至 hello@obenno.com · Email hello@obenno.com",
-      offline: "订阅通道准备中，可写信至 hello@obenno.com · subscribe by email for now"
+      offline: "订阅通道准备中，可写信至 hello@obenno.com · subscribe by email for now",
+      modalNew: {
+        title: "善哉",
+        body: "已为您登记订阅，自此每日一句偈语，与您相约。愿善根增长，法喜充满。",
+        foot: "可随时退订 · Unsubscribe anytime",
+        close: "随缘 · Close"
+      },
+      modalAlready: {
+        title: "善哉",
+        body: "您已在每日一偈名单中，善缘早种，静候法音。",
+        foot: "可随时退订 · Unsubscribe anytime",
+        close: "随缘 · Close"
+      }
     },
     en: {
       invalid: "Please enter a valid email",
@@ -22,18 +35,84 @@
       ok: "Subscribed — one verse a day",
       fail: "Subscription failed, please try again later",
       net: "Network issue, or write to hello@obenno.com",
-      offline: "The subscription form is being set up; write to hello@obenno.com for now"
+      offline: "The subscription form is being set up; write to hello@obenno.com for now",
+      modalNew: {
+        title: "Sadhu",
+        body: "You're subscribed. A verse will arrive each day, in peace and practice. May your practice grow and your mind be at ease.",
+        foot: "Unsubscribe anytime.",
+        close: "Close"
+      },
+      modalAlready: {
+        title: "Sadhu",
+        body: "You're already on the daily verse list. Good seeds already planted.",
+        foot: "Unsubscribe anytime.",
+        close: "Close"
+      }
     }
   };
 
+  function langOf(box) {
+    return (box.dataset.lang || "zh").toLowerCase() === "en" ? "en" : "zh";
+  }
   function msg(box, key) {
-    var lang = (box.dataset.lang || "zh").toLowerCase() === "en" ? "en" : "zh";
-    return MSG[lang][key];
+    return MSG[langOf(box)][key];
   }
 
   function setSay(box, t) {
     var say = box.querySelector(".sub-say");
     if (say) say.textContent = t;
+  }
+
+  function openModal(box, kind) {
+    var L = MSG[langOf(box)][kind];
+    var old = document.querySelector(".sub-overlay");
+    if (old) old.parentNode.removeChild(old);
+
+    var overlay = document.createElement("div");
+    overlay.className = "sub-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", L.title);
+
+    var card = document.createElement("div");
+    card.className = "sub-modal";
+
+    var title = document.createElement("h3");
+    title.className = "sub-modal-title";
+    title.textContent = L.title;
+
+    var body = document.createElement("p");
+    body.className = "sub-modal-body";
+    body.textContent = L.body;
+
+    var foot = document.createElement("p");
+    foot.className = "sub-modal-foot";
+    foot.textContent = L.foot;
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "sub-modal-close";
+    closeBtn.textContent = L.close;
+
+    card.appendChild(title);
+    card.appendChild(body);
+    card.appendChild(foot);
+    card.appendChild(closeBtn);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+
+    function close() {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.removeEventListener("keydown", onKey);
+      var input = box.querySelector(".sub-email");
+      if (input) input.focus();
+    }
+    function onKey(e) { if (e.key === "Escape") close(); }
+
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", onKey);
+    closeBtn.focus();
   }
 
   function submit(box) {
@@ -54,7 +133,9 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d.ok) {
-          setSay(box, d.status === "already" ? msg(box, "already") : msg(box, "ok"));
+          var already = d.status === "already";
+          setSay(box, already ? msg(box, "already") : msg(box, "ok"));
+          openModal(box, already ? "modalAlready" : "modalNew");
         } else {
           setSay(box, msg(box, "fail"));
           btn.disabled = false;
