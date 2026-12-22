@@ -11,3 +11,5 @@
 footer.site-foot .subscribe{width:100%;justify-content:center;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(216,178,120,.28);border-radius:12px;background:#0d09069e}
 footer.site-foot .subscribe label{text-align:center}
 footer.site-foot .subscribe .sub-row{justify-content:center}
+
+@media(max-width:560px){.subscribe input[type=email],.lamp-form input,.ded-form input,.search-box input,.remind input[type=time]{font-size:16px}}/* input-safe-zoom */
