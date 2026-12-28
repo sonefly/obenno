@@ -7,6 +7,7 @@
   var boxes = Array.prototype.slice.call(document.querySelectorAll(".subscribe"));
   if (!boxes.length) return;
   var ENDPOINT = "https://count.obenno.com/subscribe";
+  var STATS = "https://count.obenno.com/count?key=hall-v4";
 
   var MSG = {
     zh: {
@@ -61,6 +62,31 @@
   function setSay(box, t) {
     var say = box.querySelector(".sub-say");
     if (say) say.textContent = t;
+  }
+
+  // 「已有 N 位读者同修」——让人看到不是第一个来的人（数字来自 Worker 的订阅名单，不含邮箱）
+  var peers = 0;
+  function peersPrefix(n, lang) {
+    if (n < 1) return "";
+    if (lang === "en") return (n === 1 ? "1 reader" : n + " readers") + " on the daily verse · ";
+    return "已有 " + n + " 位读者同修 · ";
+  }
+  function paintPeers(box, delta) {
+    var say = box.querySelector(".sub-say");
+    if (!say || !peers) return;
+    var n = peers + (delta || 0);
+    var base = say.getAttribute("data-base");
+    if (base === null) { base = say.textContent; say.setAttribute("data-base", base); }
+    say.textContent = peersPrefix(n, langOf(box)) + base;
+  }
+  function loadPeers() {
+    fetch(STATS)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        peers = parseInt((d && d.subs) || 0, 10) || 0;
+        boxes.forEach(function (b) { paintPeers(b, 0); });
+      })
+      .catch(function () {});
   }
 
   function openModal(box, kind) {
@@ -135,6 +161,7 @@
         if (d.ok) {
           var already = d.status === "already";
           setSay(box, already ? msg(box, "already") : msg(box, "ok"));
+          paintPeers(box, already ? 0 : 1);
           openModal(box, already ? "modalAlready" : "modalNew");
         } else {
           setSay(box, msg(box, "fail"));
@@ -153,7 +180,7 @@
     if (!btn) return;
     // 探测后端是否可用；不可用时降级为提示，不作承诺
     fetch(ENDPOINT)
-      .then(function (r) { if (!r.ok) throw new Error(); })
+      .then(function (r) { if (!r.ok) throw new Error(); loadPeers(); })
       .catch(function () {
         btn.disabled = true;
         setSay(box, msg(box, "offline"));
