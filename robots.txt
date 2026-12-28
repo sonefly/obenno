@@ -1,5 +1,5 @@
 # 梵音殿 OBENNO · https://www.obenno.com/
-# 全站允许收录。最后更新：2026-11-27
+# 全站允许收录。最后更新：2026-12-28
 User-agent: *
 Allow: /
 
