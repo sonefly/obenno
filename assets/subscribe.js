@@ -161,4 +161,39 @@
     btn.addEventListener("click", function () { submit(box); });
     if (input) input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(box); });
   });
+
+  // 正文末尾的「读完引导」：仅在经文页自动出现，点击即滚到页脚订阅框并聚焦邮箱
+  // 这样不必改动 114 个经文页，只维护这一处脚本
+  (function injectReadNext() {
+    if (location.pathname.indexOf("/sutra/") !== 0) return;
+    if (document.querySelector(".read-next")) return;
+    var art = document.querySelector("article");
+    if (!art) return;
+
+    var box = document.querySelector(".subscribe");
+    if (box && !box.id) box.id = "subscribe";
+
+    var aside = document.createElement("aside");
+    aside.className = "read-next";
+    aside.setAttribute("aria-label", "每日一偈订阅");
+    aside.innerHTML = '<p>此卷读讫。若愿每日再添一句偈语，留一邮箱即可，日寄一封，随时可退。</p>'
+      + '<a href="#subscribe">订阅每日一偈 ↓<span class="rn-en">One verse a day by email — unsubscribe anytime</span></a>';
+
+    var anchor = document.querySelector("blockquote.cite");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(aside, anchor);
+    else if (art.parentNode) art.parentNode.insertBefore(aside, art.nextSibling);
+    else return;
+
+    var link = aside.querySelector("a");
+    if (link) link.addEventListener("click", function (e) {
+      var sub = document.querySelector(".subscribe");
+      if (!sub) return;
+      e.preventDefault();
+      sub.scrollIntoView({ behavior: "smooth", block: "center" });
+      var input = sub.querySelector(".sub-email");
+      if (input) setTimeout(function () {
+        try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
+      }, 420);
+    });
+  })();
 })();
