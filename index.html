@@ -136,6 +136,8 @@
 .site-zh:after{content:"";display:block;width:104px;height:1px;margin:11px auto 13px;background:linear-gradient(90deg,#8c642500,#8c6425e6 22%,#8c6425e6 78%,#8c642500)}
 .site-en{margin:0 0 clamp(12px,2vh,20px);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:clamp(19px,3.6vh,28px);letter-spacing:.40em;text-indent:.40em;color:#f1ddb7;text-shadow:0 1px 5px rgba(6,3,1,.95)}
 </style>
+<link rel="alternate" type="application/rss+xml" title="梵音殿 · 更新" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="每日一偈 · Daily verse" href="/feed-verse.xml">
 </head>
 <body>
 <noscript><div class="noscript-note"><p>本站的经文阅读、功课与供灯需要浏览器脚本。请开启 JavaScript，或换用现代浏览器后再入殿。</p><p>This hall needs JavaScript for the scripture reader, practice log and offering lamps. Please enable it, or open the site in a modern browser.</p></div></noscript>
@@ -535,7 +537,7 @@
           <span class="zh-only">日</span>
           <span class="en" style="letter-spacing:.16em">Consecutive days of practice</span>
         </div>
-        <div class="gatha">
+        <div class="gatha" id="gatha">
           <h3>今日一偈<em>A Verse for Today</em></h3>
           <p id="gathaZh">诸恶莫作，众善奉行，自净其意，是诸佛教。</p>
           <span id="gathaEn">DO NO EVIL・PRACTISE WHAT IS GOOD・PURIFY THE MIND・THIS IS THE TEACHING OF ALL BUDDHAS</span>
@@ -586,6 +588,7 @@
             <button type="button" id="subBtn" class="sub-btn">订阅 · Subscribe</button>
           </div>
           <span id="subSay" class="sub-say">仅每日一句偈语，可随时退订 · one verse a day, unsubscribe anytime</span>
+          <span class="sub-say">不想留邮箱？可用 RSS 阅读器订阅 <a href="/feed-verse.xml" type="application/rss+xml">每日一偈</a>，或用 <a href="/feed.xml" type="application/rss+xml">站点更新</a><em>No email? Subscribe by RSS: daily verse or site updates</em></span>
         </div>
       </div>
     </div>
