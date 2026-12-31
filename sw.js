@@ -5,11 +5,12 @@
    3) 安装只预缓存极小的外壳，不再预下载 index.html / 字体 / 大图（首访少下约 4.5 MB）；
    4) 2026-11-23：缓存名由 fxy-v30 改为 obenno-v31，换代后旧缓存自动清除，离线兜底页换为新的 404。
    5) 2026-12-18：缓存名改为 obenno-v32，随邮件订阅入口上线刷新静态资源。
+   6) 2026-12-31：缓存名改为 obenno-v33；预缓存清单改用实际被页面引用的 site.webmanifest，删除重复且无人引用的 manifest.json。
 */
-const CACHE = 'obenno-v32';
+const CACHE = 'obenno-v33';
 const SHELL = [
   './404.html',
-  './manifest.json',
+  './site.webmanifest',
   './assets/icon-192.png',
   './assets/apple-touch-icon.png'
 ];
