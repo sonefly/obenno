@@ -5,9 +5,16 @@
 <link>https://www.obenno.com/</link>
 <description>每日一句汉传偈语，中英对照，可随时退订</description>
 <language>zh-Hans</language>
-<lastBuildDate>Thu, 31 Dec 2026 21:51:00 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 22:12:00 +0800</lastBuildDate>
 <ttl>1440</ttl>
 <atom:link href="https://www.obenno.com/feed-verse.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>诸恶莫作，众善奉行，自净其意，是诸佛教。 ｜ DO NO EVIL・PRACTISE WHAT IS GOOD・PURIFY THE MIND・THIS IS THE TEACHING OF ALL BUDDHAS</title>
+<link>https://www.obenno.com/#gatha</link>
+<guid isPermaLink="false">https://www.obenno.com/verse/2027-01-01</guid>
+<description><![CDATA[<p lang="zh-Hans">诸恶莫作，众善奉行，自净其意，是诸佛教。</p><p lang="en">DO NO EVIL・PRACTISE WHAT IS GOOD・PURIFY THE MIND・THIS IS THE TEACHING OF ALL BUDDHAS</p>]]></description>
+<pubDate>Fri, 01 Jan 2027 00:05:00 +0800</pubDate>
+</item>
 <item>
 <title>日日是好日，处处是道场。 ｜ EVERY DAY IS A GOOD DAY・EVERY PLACE IS A PLACE OF PRACTICE</title>
 <link>https://www.obenno.com/#gatha</link>
@@ -147,13 +154,6 @@
 <guid isPermaLink="false">https://www.obenno.com/verse/2026-12-12</guid>
 <description><![CDATA[<p lang="zh-Hans">一切有为法，如梦幻泡影，如露亦如电，应作如是观。</p><p lang="en">ALL CONDITIONED THINGS ARE LIKE A DREAM・AN ILLUSION・A BUBBLE・A SHADOW・LIKE DEW OR A FLASH OF LIGHTNING — SO SHOULD THEY BE SEEN</p>]]></description>
 <pubDate>Sat, 12 Dec 2026 00:05:00 +0800</pubDate>
-</item>
-<item>
-<title>诸恶莫作，众善奉行，自净其意，是诸佛教。 ｜ DO NO EVIL・PRACTISE WHAT IS GOOD・PURIFY THE MIND・THIS IS THE TEACHING OF ALL BUDDHAS</title>
-<link>https://www.obenno.com/#gatha</link>
-<guid isPermaLink="false">https://www.obenno.com/verse/2026-12-11</guid>
-<description><![CDATA[<p lang="zh-Hans">诸恶莫作，众善奉行，自净其意，是诸佛教。</p><p lang="en">DO NO EVIL・PRACTISE WHAT IS GOOD・PURIFY THE MIND・THIS IS THE TEACHING OF ALL BUDDHAS</p>]]></description>
-<pubDate>Fri, 11 Dec 2026 00:05:00 +0800</pubDate>
 </item>
 </channel>
 </rss>
