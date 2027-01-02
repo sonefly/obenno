@@ -27,6 +27,21 @@ def load_gathas():
                 return json.loads(src[i:j + 1])
     raise SystemExit("未能解析 GATHAS 数组")
 
+def beijing_now():
+    """一律按北京时间取"今天"。
+
+    2027-01-02 修：以前用 datetime.date.today()，在 GitHub Actions（UTC）上
+    跑出来的是 UTC 的日期；定时任务落在北京时间 00:10，此时 UTC 还停在前一天，
+    于是 RSS 里"最新一偈"总比站内首页显示的当日偈语晚一天。现在统一按
+    Asia/Shanghai 取日期与 lastBuildDate，和前端 doy 计算口径对齐。
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("Asia/Shanghai"))
+    except Exception:
+        return datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)
+
+
 def verse_index(d, n):
     return (d - datetime.date(d.year, 1, 1)).days % n
 
@@ -39,7 +54,7 @@ def main():
     ap.add_argument("--date", default=None, help="today, YYYY-MM-DD")
     a = ap.parse_args()
 
-    today = datetime.date.fromisoformat(a.date) if a.date else datetime.date.today()
+    today = datetime.date.fromisoformat(a.date) if a.date else beijing_now().date()
     gathas = load_gathas()
     n = len(gathas)
 
@@ -71,7 +86,7 @@ def main():
 %s
 </channel>
 </rss>
-""" % (SITE, datetime.datetime.now().strftime("%a, %d %b %Y %H:%M:00 +0800"), SITE, "\n".join(items))
+""" % (SITE, beijing_now().strftime("%a, %d %b %Y %H:%M:00 +0800"), SITE, "\n".join(items))
 
     out = os.path.join(ROOT, "feed-verse.xml")
     open(out, "w", encoding="utf-8").write(xml)
